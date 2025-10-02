@@ -1,0 +1,67 @@
+.center {
+    display: block;
+    max-width: 75%;
+    height: auto;
+    opacity: 0.9;
+    margin: 0 auto;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+#button1 {
+    display: block;
+    margin-bottom: 500px;
+}
+
+section {
+    display: table;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 700px;
+    width: 500px;
+    border-radius: 10px;
+}
+
+.example-label {
+    display: table-cell;
+    font-size: 14px;
+    margin-left: 8px;
+    min-width: 120px;
+}
+
+.example-button-row .mat-mdc-button-base {
+    margin: 8px 8px 8px 0;
+}
+
+.example-flex-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.example-button-container {
+    display: flex;
+    justify-content: center;
+    width: 150px;
+}
+
+.body-container {
+    background-image: url(../../assets/images/home2.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#button1:hover {
+    background-color: rgb(202, 202, 202, 0.5)
+}
+
+#button3:hover {
+    background-color: rgb(202, 202, 202, 0.5)
+}

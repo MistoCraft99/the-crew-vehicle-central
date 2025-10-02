@@ -1,0 +1,1170 @@
+<app-navbar></app-navbar>
+<div class="container" style="margin-top: 88px">
+    <mat-card class="example-card">
+        <h1
+            style="font-style: Sans-serif; font-size: 30px; color: #9C9723; margin: 0 auto; margin-top: 25px; margin-bottom: 25px; text-align: center; padding-left: 50px; padding-right: 50px;">
+            COMPARE VEHICLES
+        </h1>
+        <div style="padding-left: 15px; padding-right: 15px;" id="mobileInterface">
+
+            <!-- If 1 or 0 vehicles -->
+            <span *ngIf="(car1 != undefined && car2 == undefined && car3 == undefined && car4 == undefined) || (car1 == undefined && car2 == undefined && car3 == undefined && car4 == undefined)"
+                class="arrowContainer">
+                <button class="arrow left" style="color: #7E7D83; cursor: default !important;">&#9664;</button>
+
+                <button class="arrow right" style="color: #7E7D83; cursor: default !important;">&#9654;</button>
+            </span>
+
+            <!-- If 2 vehicles -->
+            <span *ngIf="car1 != undefined && car2 != undefined && car3 == undefined && car4 == undefined"
+                class="arrowContainer">
+                <button *ngIf="offset == 25" class="arrow left" (click)="prev()">&#9664;</button>
+                <button *ngIf="offset == 0" class="arrow left" style="color: #7E7D83; cursor: default !important;">&#9664;</button>
+
+                <button *ngIf="offset == 0" class="arrow right" (click)="next()">&#9654;</button>
+                <button *ngIf="offset == 25" class="arrow right" style="color: #7E7D83; cursor: default !important;">&#9654;</button>
+            </span>
+
+            <!-- If 3 vehicles -->
+            <span *ngIf="car1 != undefined && car2 != undefined && car3 != undefined && car4 == undefined"
+                class="arrowContainer">
+                <button *ngIf="offset == 25 || offset == 50" class="arrow left" (click)="prev()">&#9664;</button>
+                <button *ngIf="offset == 0" class="arrow left" style="color: #7E7D83; cursor: default !important;">&#9664;</button>
+
+                <button *ngIf="offset == 0 || offset == 25" class="arrow right" (click)="next()">&#9654;</button>
+                <button *ngIf="offset == 50" class="arrow right" style="color: #7E7D83; cursor: default !important;">&#9654;</button>
+            </span>
+
+            <!-- If 4 vehicles -->
+            <span *ngIf="car1 != undefined && car2 != undefined && car3 != undefined && car4 != undefined"
+                class="arrowContainer">
+                <button *ngIf="offset == 25 || offset == 50" class="arrow left" (click)="prev()">&#9664;</button>
+                <button *ngIf="offset == 0" class="arrow left" style="color: #7E7D83; cursor: default !important;">&#9664;</button>
+
+                <button *ngIf="offset == 0 || offset == 25" class="arrow right" (click)="next()">&#9654;</button>
+                <button *ngIf="offset == 50" class="arrow right" style="color: #7E7D83; cursor: default !important;">&#9654;</button>
+            </span>
+
+            <div class="table-container">
+
+                <div class="table-wrapper" [style.transform]="'translateX(-' + offset + '%)'">
+                    <table style="border-bottom: 0px !important">
+                        <tr>
+                            <th style="border-bottom: 0px !important">
+                                <img class="imageCard" mat-raised-button
+                                    src="../../assets/images/tcmotorfest/placeholder.png" matButton
+                                    [matMenuTriggerFor]="selectcar1" *ngIf="car1 == undefined">
+                                <img class="imageCard" mat-raised-button src="{{ car1.imageUrl }}" matButton
+                                    [matMenuTriggerFor]="selectcar1" *ngIf="car1 != undefined">
+                                <span class="hover-icon" *ngIf="car1 != undefined" (click)="nullCar1()">✖</span>
+                                <mat-menu #selectcar1="matMenu">
+                                    <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                        (click)="onCarSelect1(car.id)">{{ car.logo }} {{ car.name }} <span
+                                            *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{
+                                        car.theclass
+                                        }})</button>
+                                </mat-menu>
+                            </th>
+                            <th style="border-bottom: 0px !important">
+                                <img class="imageCard" mat-raised-button
+                                    src="../../assets/images/tcmotorfest/placeholder.png" matButton
+                                    [matMenuTriggerFor]="selectcar2" *ngIf="car2 == undefined && car1 != undefined">
+                                <img class="imageCard" mat-raised-button src="{{ car2.imageUrl }}" matButton
+                                    [matMenuTriggerFor]="selectcar2" *ngIf="car2 != undefined">
+                                <span class="hover-icon2" *ngIf="car2 != undefined" (click)="nullCar2()">✖</span>
+                                <mat-menu #selectcar2="matMenu">
+                                    <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                        (click)="onCarSelect2(car.id)">{{ car.logo }} {{ car.name }} <span
+                                            *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{
+                                        car.theclass
+                                        }})</button>
+                                </mat-menu>
+                            </th>
+                            <th style="border-bottom: 0px !important">
+                                <img class="imageCard" mat-raised-button
+                                    src="../../assets/images/tcmotorfest/placeholder.png" matButton
+                                    [matMenuTriggerFor]="selectcar3"
+                                    *ngIf="car3 == undefined && car2 != undefined && car1 != undefined">
+                                <img class="imageCard" mat-raised-button src="{{ car3.imageUrl }}" matButton
+                                    [matMenuTriggerFor]="selectcar3" *ngIf="car3 != undefined">
+                                <span class="hover-icon3" *ngIf="car3 != undefined" (click)="nullCar3()">✖</span>
+                                <mat-menu #selectcar3="matMenu">
+                                    <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                        (click)="onCarSelect3(car.id)">{{ car.logo }} {{ car.name }} <span
+                                            *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{
+                                        car.theclass
+                                        }})</button>
+                                </mat-menu>
+                            </th>
+                            <th style="border-bottom: 0px !important">
+                                <img class="imageCard" mat-raised-button
+                                    src="../../assets/images/tcmotorfest/placeholder.png" matButton
+                                    [matMenuTriggerFor]="selectcar4"
+                                    *ngIf="car4 == undefined && car3 != undefined && car2 != undefined && car1 != undefined">
+                                <img class="imageCard" mat-raised-button src="{{ car4.imageUrl }}" matButton
+                                    [matMenuTriggerFor]="selectcar4" *ngIf="car4 != undefined">
+                                <span class="hover-icon4" *ngIf="car4 != undefined" (click)="nullCar4()">✖</span>
+                                <mat-menu #selectcar4="matMenu">
+                                    <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                        (click)="onCarSelect4(car.id)">{{ car.logo }} {{ car.name }} <span
+                                            *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{
+                                        car.theclass
+                                        }})</button>
+                                </mat-menu>
+                            </th>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    MAIN INFO
+                                </h2>
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">BRAND</span>
+                                <br>
+                                {{ car1.logo }}
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    MAIN INFO
+                                </h2>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">BRAND</span>
+                                <br>
+                                {{ car2.logo }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    MAIN INFO
+                                </h2>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">BRAND</span>
+                                <br>
+                                {{ car3.logo }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    &nbsp;
+                                </h2>
+                                <br>
+                                {{ car4.logo }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">NAME</span>
+                                <br>
+                                {{ car1.name }}
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">NAME</span>
+                                <br>
+                                {{ car2.name }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">NAME</span>
+                                <br>
+                                {{ car3.name }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                {{ car4.name }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">YEAR</span>
+                                <br>
+                                {{ car1.year }}
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">YEAR</span>
+                                <br>
+                                {{ car2.year }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">YEAR</span>
+                                <br>
+                                {{ car3.year }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <br>
+                                {{ car4.year }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">COUNTRY</span>
+                                <br>
+                                {{ car1.country }}
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">COUNTRY</span>
+                                <br>
+                                {{ car2.country }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">COUNTRY</span>
+                                <br>
+                                {{ car3.country }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <br>
+                                {{ car4.country }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">CLASS</span>
+                                <br>
+                                {{ car1.theclass }}
+                            </td>
+                            <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">CLASS</span>
+                                <br>
+                                {{ car2.theclass }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">CLASS</span>
+                                <br>
+                                {{ car3.theclass }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <br>
+                                {{ car4.theclass }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    STATS
+                                </h2>
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">STATS LEVEL</span>
+                                <br>
+                                {{ car1.level }}
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    STATS
+                                </h2>
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">STATS LEVEL</span>
+                                <br>
+                                {{ car2.level }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    STATS
+                                </h2>
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">STATS LEVEL</span>
+                                <br>
+                                {{ car3.level }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    &nbsp;
+                                </h2>
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <br>
+                                {{ car4.level }}
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">POWER</span>
+                                <br>
+                                <span *ngIf="car1.power != null">{{ car1.power }} BHP</span>
+                                <span *ngIf="car1.power == null">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">POWER</span>
+                                <br>
+                                <span *ngIf="car2.power != null">{{ car2.power }} BHP</span>
+                                <span *ngIf="car2.power == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">POWER</span>
+                                <br>
+                                <span *ngIf="car3.power != null">{{ car3.power }} BHP</span>
+                                <span *ngIf="car3.power == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span *ngIf="car4.power != null">{{ car4.power }} BHP</span>
+                                <span *ngIf="car4.power == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">WEIGHT</span>
+                                <br>
+                                <span *ngIf="car1.weight != null">{{ car1.weight }} KG</span>
+                                <span *ngIf="car1.weight == null">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">WEIGHT</span>
+                                <br>
+                                <span *ngIf="car2.weight != null">{{ car2.weight }} KG</span>
+                                <span *ngIf="car2.weight == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">WEIGHT</span>
+                                <br>
+                                <span *ngIf="car3.weight != null">{{ car3.weight }} KG</span>
+                                <span *ngIf="car3.weight == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span *ngIf="car4.weight != null">{{ car4.weight }} KG</span>
+                                <span *ngIf="car4.weight == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">SPEED</span>
+                                <br>
+                                <span *ngIf="car1.speed != null">{{ car1.speed }} KM/H</span>
+                                <span *ngIf="car1.speed == null">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">SPEED</span>
+                                <br>
+                                <span *ngIf="car2.speed != null">{{ car2.speed }} KM/H</span>
+                                <span *ngIf="car2.speed == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">SPEED</span>
+                                <br>
+                                <span *ngIf="car3.speed != null">{{ car3.speed }} KM/H</span>
+                                <span *ngIf="car3.speed == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span *ngIf="car4.speed != null">{{ car4.speed }} KM/H</span>
+                                <span *ngIf="car4.speed == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">ACCELERATION</span>
+                                <br>
+                                <span *ngIf="car1.acceleration != null">{{ car1.acceleration }} SEC</span>
+                                <span *ngIf="car1.acceleration == null">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">ACCELERATION</span>
+                                <br>
+                                <span *ngIf="car2.acceleration != null">{{ car2.acceleration }} SEC</span>
+                                <span *ngIf="car2.acceleration == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">ACCELERATION</span>
+                                <br>
+                                <span *ngIf="car3.acceleration != null">{{ car3.acceleration }} SEC</span>
+                                <span *ngIf="car3.acceleration == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span *ngIf="car4.acceleration != null">{{ car4.acceleration }} SEC</span>
+                                <span *ngIf="car4.acceleration == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">TRASMISSION</span>
+                                <br>
+                                <span *ngIf="car1.trasmission != null">{{ car1.trasmission }}</span>
+                                <span *ngIf="car1.trasmission == null">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">TRASMISSION</span>
+                                <br>
+                                <span *ngIf="car2.trasmission != null">{{ car2.trasmission }}</span>
+                                <span *ngIf="car2.trasmission == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">TRASMISSION</span>
+                                <br>
+                                <span *ngIf="car3.trasmission != null">{{ car3.trasmission }}</span>
+                                <span *ngIf="car3.trasmission == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                                <br>
+                                <span *ngIf="car4.trasmission != null">{{ car4.trasmission }}</span>
+                                <span *ngIf="car4.trasmission == null">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    PRICE / AVAILABILITY
+                                </h2>
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">PRICE (BUCKS)</span>
+                                <br>
+                                <span *ngIf="car1.price != null">{{ car1.price }}</span>
+                                <span *ngIf="car1.price == null && car1.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car1.price == null && car1.unlck == 'Elite Bundle'">3.185.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 0">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    PRICE / AVAILABILITY
+                                </h2>
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">PRICE (BUCKS)</span>
+                                <br>
+                                <span *ngIf="car2.price != null">{{ car2.price }}</span>
+                                <span *ngIf="car2.price == null && car2.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car2.price == null && car2.unlck == 'Elite Bundle'">3.185.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 25">
+                                    &nbsp;
+                                </h2>
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    PRICE / AVAILABILITY
+                                </h2>
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">PRICE (BUCKS)</span>
+                                <br>
+                                <span *ngIf="car3.price != null">{{ car3.price }}</span>
+                                <span *ngIf="car3.price == null && car3.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car3.price == null && car3.unlck == 'Elite Bundle'">3.185.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <h2 style="font-style: Sans-serif; font-size: 20px; color: #9C9723;margin-top: 25px;"
+                                    *ngIf="(car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined) && offset == 50">
+                                    &nbsp;
+                                </h2>
+                                <span style="color: rgb(202, 202, 202)"></span>
+                                <br>
+                                <span *ngIf="car4.price != null">{{ car4.price }}</span>
+                                <span *ngIf="car4.price == null && car4.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car4.price == null && car4.unlck == 'Elite Bundle'">3.185.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">PRICE (CREW CREDITS)</span>
+                                <br>
+                                <span *ngIf="car1.pricecc != null">{{ car1.pricecc }}</span>
+                                <span *ngIf="car1.pricecc == null && car1.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car1.pricecc == null && car1.unlck == 'Elite Bundle'">455.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">PRICE (CREW CREDITS)</span>
+                                <br>
+                                <span *ngIf="car2.pricecc != null">{{ car2.pricecc }}</span>
+                                <span *ngIf="car2.pricecc == null && car2.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car2.pricecc == null && car2.unlck == 'Elite Bundle'">455.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">PRICE (CREW CREDITS)</span>
+                                <br>
+                                <span *ngIf="car3.pricecc != null">{{ car3.pricecc }}</span>
+                                <span *ngIf="car3.pricecc == null && car3.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car3.pricecc == null && car3.unlck == 'Elite Bundle'">455.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span *ngIf="car4.pricecc != null">{{ car4.pricecc }}</span>
+                                <span *ngIf="car4.pricecc == null && car4.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                                <span *ngIf="car4.pricecc == null && car4.unlck == 'Elite Bundle'">455.000 (Elite
+                                    Bundle)</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">REWARD / DLC</span>
+                                <br>
+                                <span
+                                    *ngIf="car1.unlck != null && car1.unlck != 'Import from' && car1.unlck != '1' && car1.unlck != '2' && car1.unlck != 'Elite Bundle'">{{
+                                    car1.unlck }}</span>
+                                <span *ngIf="car1.unlck != null && car1.unlck == 'Import from'">{{ car1.unlck }} The
+                                    Crew
+                                    2</span>
+                                <span *ngIf="car1.unlck != null && (car1.unlck == '1' || car1.unlck == '2')">Year {{
+                                    car1.unlck
+                                    }} Pass</span>
+                                <span *ngIf="car1.unlck == null || car1.unlck == 'Elite Bundle'">-</span>
+                            </td>
+                            <td *ngIf="car2 != undefined">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">REWARD / DLC</span>
+                                <br>
+                                <span
+                                    *ngIf="car2.unlck != null && car2.unlck != 'Import from' && car2.unlck != '1' && car2.unlck != '2' && car2.unlck != 'Elite Bundle'">{{
+                                    car2.unlck }}</span>
+                                <span *ngIf="car2.unlck != null && car2.unlck == 'Import from'">{{ car2.unlck }} The
+                                    Crew
+                                    2</span>
+                                <span *ngIf="car2.unlck != null && (car2.unlck == '1' || car2.unlck == '2')">Year {{
+                                    car2.unlck
+                                    }} Pass</span>
+                                <span *ngIf="car2.unlck == null || car2.unlck == 'Elite Bundle'">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                            <td *ngIf="car3 != undefined">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">REWARD / DLC</span>
+                                <br>
+                                <span
+                                    *ngIf="car3.unlck != null && car3.unlck != 'Import from' && car3.unlck != '1' && car3.unlck != '2' && car3.unlck != 'Elite Bundle'">{{
+                                    car3.unlck }}</span>
+                                <span *ngIf="car3.unlck != null && car3.unlck == 'Import from'">{{ car3.unlck }} The
+                                    Crew
+                                    2</span>
+                                <span *ngIf="car3.unlck != null && (car3.unlck == '1' || car3.unlck == '2')">Year {{
+                                    car3.unlck
+                                    }} Pass</span>
+                                <span *ngIf="car3.unlck == null || car3.unlck == 'Elite Bundle'">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                            <td *ngIf="car4 != undefined">
+                                <br>
+                                <span
+                                    *ngIf="car4.unlck != null && car4.unlck != 'Import from' && car4.unlck != '1' && car4.unlck != '2' && car4.unlck != 'Elite Bundle'">{{
+                                    car4.unlck }}</span>
+                                <span *ngIf="car4.unlck != null && car4.unlck == 'Import from'">{{ car4.unlck }} The
+                                    Crew
+                                    2</span>
+                                <span *ngIf="car4.unlck != null && (car4.unlck == '1' || car4.unlck == '2')">Year {{
+                                    car4.unlck
+                                    }} Pass</span>
+                                <span *ngIf="car4.unlck == null || car4.unlck == 'Elite Bundle'">-</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                        </tr>
+                        <tr>
+                            <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 0" style="color: rgb(202, 202, 202)">AVAILABLE SINCE</span>
+                                <br>
+                                <span *ngIf="car1.availability != null">{{ car1.availability }}</span>
+                                <span *ngIf="car1.availability == null">Season 1</span>
+                            </td>
+                            <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 25" style="color: rgb(202, 202, 202)">AVAILABLE SINCE</span>
+                                <br>
+                                <span *ngIf="car2.availability != null">{{ car2.availability }}</span>
+                                <span *ngIf="car2.availability == null">Season 1</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                                <span *ngIf="offset == 50" style="color: rgb(202, 202, 202)">AVAILABLE SINCE</span>
+                                <br>
+                                <span *ngIf="car3.availability != null">{{ car3.availability }}</span>
+                                <span *ngIf="car3.availability == null">Season 1</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                            <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                                <br>
+                                <span *ngIf="car4.availability != null">{{ car4.availability }}</span>
+                                <span *ngIf="car4.availability == null">Season 1</span>
+                            </td>
+                            <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important">
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding-left: 50px; padding-right: 50px;" id="webInterface">
+            <table style="border-bottom: 0px !important">
+                <tr>
+                    <th style="border-bottom: 0px !important">
+                        <img class="imageCard" mat-raised-button src="../../assets/images/tcmotorfest/placeholder.png"
+                            matButton [matMenuTriggerFor]="selectcar1" *ngIf="car1 == undefined">
+                        <img class="imageCard" mat-raised-button src="{{ car1.imageUrl }}" matButton
+                            [matMenuTriggerFor]="selectcar1" *ngIf="car1 != undefined">
+                        <span class="hover-icon" *ngIf="car1 != undefined" (click)="nullCar1()">✖</span>
+                        <mat-menu #selectcar1="matMenu">
+                            <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                (click)="onCarSelect1(car.id)">{{ car.logo }} {{ car.name }} <span
+                                    *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{ car.theclass
+                                }})</button>
+                        </mat-menu>
+                    </th>
+                    <th style="border-bottom: 0px !important">
+                        <img class="imageCard" mat-raised-button src="../../assets/images/tcmotorfest/placeholder.png"
+                            matButton [matMenuTriggerFor]="selectcar2" *ngIf="car2 == undefined && car1 != undefined">
+                        <img class="imageCard" mat-raised-button src="{{ car2.imageUrl }}" matButton
+                            [matMenuTriggerFor]="selectcar2" *ngIf="car2 != undefined">
+                        <span class="hover-icon2" *ngIf="car2 != undefined" (click)="nullCar2()">✖</span>
+                        <mat-menu #selectcar2="matMenu">
+                            <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                (click)="onCarSelect2(car.id)">{{ car.logo }} {{ car.name }} <span
+                                    *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{ car.theclass
+                                }})</button>
+                        </mat-menu>
+                    </th>
+                    <th style="border-bottom: 0px !important">
+                        <img class="imageCard" mat-raised-button src="../../assets/images/tcmotorfest/placeholder.png"
+                            matButton [matMenuTriggerFor]="selectcar3"
+                            *ngIf="car3 == undefined && car2 != undefined && car1 != undefined">
+                        <img class="imageCard" mat-raised-button src="{{ car3.imageUrl }}" matButton
+                            [matMenuTriggerFor]="selectcar3" *ngIf="car3 != undefined">
+                        <span class="hover-icon3" *ngIf="car3 != undefined" (click)="nullCar3()">✖</span>
+                        <mat-menu #selectcar3="matMenu">
+                            <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                (click)="onCarSelect3(car.id)">{{ car.logo }} {{ car.name }} <span
+                                    *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{ car.theclass
+                                }})</button>
+                        </mat-menu>
+                    </th>
+                    <th style="border-bottom: 0px !important">
+                        <img class="imageCard" mat-raised-button src="../../assets/images/tcmotorfest/placeholder.png"
+                            matButton [matMenuTriggerFor]="selectcar4"
+                            *ngIf="car4 == undefined && car3 != undefined && car2 != undefined && car1 != undefined">
+                        <img class="imageCard" mat-raised-button src="{{ car4.imageUrl }}" matButton
+                            [matMenuTriggerFor]="selectcar4" *ngIf="car4 != undefined">
+                        <span class="hover-icon4" *ngIf="car4 != undefined" (click)="nullCar4()">✖</span>
+                        <mat-menu #selectcar4="matMenu">
+                            <button mat-menu-item *ngFor="let car of carslist; let i = index"
+                                (click)="onCarSelect4(car.id)">{{ car.logo }} {{ car.name }} <span
+                                    *ngIf="car.specialEdition">'{{ car.specialEdition }}'</span> ({{ car.theclass
+                                }})</button>
+                        </mat-menu>
+                    </th>
+                </tr>
+                <h2 style="font-style: Sans-serif; font-size: 24px; color: #9C9723;margin-top: 25px;"
+                    *ngIf="car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined">
+                    MAIN INFO
+                </h2>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">BRAND</span>
+                        <br>
+                        {{ car1.logo }}
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <br>
+                        {{ car2.logo }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <br>
+                        {{ car3.logo }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <br>
+                        {{ car4.logo }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">NAME</span>
+                        <br>
+                        {{ car1.name }}
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <br>
+                        {{ car2.name }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <br>
+                        {{ car3.name }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <br>
+                        {{ car4.name }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">YEAR</span>
+                        <br>
+                        {{ car1.year }}
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car2.year }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car3.year }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car4.year }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">COUNTRY</span>
+                        <br>
+                        {{ car1.country }}
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car2.country }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car3.country }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car4.country }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)">CLASS</span>
+                        <br>
+                        {{ car1.theclass }}
+                    </td>
+                    <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car2.theclass }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car3.theclass }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car4.theclass }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important"></td>
+                </tr>
+                <h2 style="font-style: Sans-serif; font-size: 24px; color: #9C9723;margin-top: 25px;"
+                    *ngIf="car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined">
+                    STATS
+                </h2>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">STATS LEVEL</span>
+                        <br>
+                        {{ car1.level }}
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car2.level }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car3.level }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        {{ car4.level }}
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">POWER</span>
+                        <br>
+                        <span *ngIf="car1.power != null">{{ car1.power }} BHP</span>
+                        <span *ngIf="car1.power == null">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.power != null">{{ car2.power }} BHP</span>
+                        <span *ngIf="car2.power == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.power != null">{{ car3.power }} BHP</span>
+                        <span *ngIf="car3.power == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.power != null">{{ car4.power }} BHP</span>
+                        <span *ngIf="car4.power == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">WEIGHT</span>
+                        <br>
+                        <span *ngIf="car1.weight != null">{{ car1.weight }} KG</span>
+                        <span *ngIf="car1.weight == null">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.weight != null">{{ car2.weight }} KG</span>
+                        <span *ngIf="car2.weight == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.weight != null">{{ car3.weight }} KG</span>
+                        <span *ngIf="car3.weight == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.weight != null">{{ car4.weight }} KG</span>
+                        <span *ngIf="car4.weight == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">SPEED</span>
+                        <br>
+                        <span *ngIf="car1.speed != null">{{ car1.speed }} KM/H</span>
+                        <span *ngIf="car1.speed == null">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.speed != null">{{ car2.speed }} KM/H</span>
+                        <span *ngIf="car2.speed == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.speed != null">{{ car3.speed }} KM/H</span>
+                        <span *ngIf="car3.speed == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.speed != null">{{ car4.speed }} KM/H</span>
+                        <span *ngIf="car4.speed == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">ACCELERATION</span>
+                        <br>
+                        <span *ngIf="car1.acceleration != null">{{ car1.acceleration }} SEC</span>
+                        <span *ngIf="car1.acceleration == null">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.acceleration != null">{{ car2.acceleration }} SEC</span>
+                        <span *ngIf="car2.acceleration == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.acceleration != null">{{ car3.acceleration }} SEC</span>
+                        <span *ngIf="car3.acceleration == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.acceleration != null">{{ car4.acceleration }} SEC</span>
+                        <span *ngIf="car4.acceleration == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)">TRASMISSION</span>
+                        <br>
+                        <span *ngIf="car1.trasmission != null">{{ car1.trasmission }}</span>
+                        <span *ngIf="car1.trasmission == null">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.trasmission != null">{{ car2.trasmission }}</span>
+                        <span *ngIf="car2.trasmission == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.trasmission != null">{{ car3.trasmission }}</span>
+                        <span *ngIf="car3.trasmission == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.trasmission != null">{{ car4.trasmission }}</span>
+                        <span *ngIf="car4.trasmission == null">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important"></td>
+                </tr>
+                <h2 style="font-style: Sans-serif; font-size: 24px; color: #9C9723;margin-top: 25px;"
+                    *ngIf="car1 != undefined || car2 != undefined || car3 != undefined || car4 != undefined">
+                    PRICE / AVAILABILITY
+                </h2>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">PRICE (BUCKS)</span>
+                        <br>
+                        <span *ngIf="car1.price != null">{{ car1.price }}</span>
+                        <span *ngIf="car1.price == null && car1.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car1.price == null && car1.unlck == 'Elite Bundle'">3.185.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.price != null">{{ car2.price }}</span>
+                        <span *ngIf="car2.price == null && car2.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car2.price == null && car2.unlck == 'Elite Bundle'">3.185.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.price != null">{{ car3.price }}</span>
+                        <span *ngIf="car3.price == null && car3.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car3.price == null && car3.unlck == 'Elite Bundle'">3.185.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.price != null">{{ car4.price }}</span>
+                        <span *ngIf="car4.price == null && car4.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car4.price == null && car4.unlck == 'Elite Bundle'">3.185.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">PRICE (CREW CREDITS)</span>
+                        <br>
+                        <span *ngIf="car1.pricecc != null">{{ car1.pricecc }}</span>
+                        <span *ngIf="car1.pricecc == null && car1.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car1.pricecc == null && car1.unlck == 'Elite Bundle'">455.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.pricecc != null">{{ car2.pricecc }}</span>
+                        <span *ngIf="car2.pricecc == null && car2.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car2.pricecc == null && car2.unlck == 'Elite Bundle'">455.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.pricecc != null">{{ car3.pricecc }}</span>
+                        <span *ngIf="car3.pricecc == null && car3.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car3.pricecc == null && car3.unlck == 'Elite Bundle'">455.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.pricecc != null">{{ car4.pricecc }}</span>
+                        <span *ngIf="car4.pricecc == null && car4.unlck != 'Elite Bundle'" style="font-style: italic; color: #7d6262">Not buyable</span>
+                        <span *ngIf="car4.pricecc == null && car4.unlck == 'Elite Bundle'">455.000 (Elite Bundle)</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined">
+                        <span style="color: rgb(202, 202, 202)">REWARD / DLC</span>
+                        <br>
+                        <span
+                            *ngIf="car1.unlck != null && car1.unlck != 'Import from' && car1.unlck != '1' && car1.unlck != '2' && car1.unlck != 'Elite Bundle'">{{
+                            car1.unlck }}</span>
+                        <span *ngIf="car1.unlck != null && car1.unlck == 'Import from'">{{ car1.unlck }} The Crew
+                            2</span>
+                        <span *ngIf="car1.unlck != null && (car1.unlck == '1' || car1.unlck == '2')">Year {{ car1.unlck
+                            }} Pass</span>
+                        <span *ngIf="car1.unlck == null || car1.unlck == 'Elite Bundle'">-</span>
+                    </td>
+                    <td *ngIf="car2 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span
+                            *ngIf="car2.unlck != null && car2.unlck != 'Import from' && car2.unlck != '1' && car2.unlck != '2' && car2.unlck != 'Elite Bundle'">{{
+                            car2.unlck }}</span>
+                        <span *ngIf="car2.unlck != null && car2.unlck == 'Import from'">{{ car2.unlck }} The Crew
+                            2</span>
+                        <span *ngIf="car2.unlck != null && (car2.unlck == '1' || car2.unlck == '2')">Year {{ car2.unlck
+                            }} Pass</span>
+                        <span *ngIf="car2.unlck == null || car2.unlck == 'Elite Bundle'">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined"></td>
+                    <td *ngIf="car3 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span
+                            *ngIf="car3.unlck != null && car3.unlck != 'Import from' && car3.unlck != '1' && car3.unlck != '2' && car3.unlck != 'Elite Bundle'">{{
+                            car3.unlck }}</span>
+                        <span *ngIf="car3.unlck != null && car3.unlck == 'Import from'">{{ car3.unlck }} The Crew
+                            2</span>
+                        <span *ngIf="car3.unlck != null && (car3.unlck == '1' || car3.unlck == '2')">Year {{ car3.unlck
+                            }} Pass</span>
+                        <span *ngIf="car3.unlck == null || car3.unlck == 'Elite Bundle'">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined"></td>
+                    <td *ngIf="car4 != undefined">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span
+                            *ngIf="car4.unlck != null && car4.unlck != 'Import from' && car4.unlck != '1' && car4.unlck != '2' && car4.unlck != 'Elite Bundle'">{{
+                            car4.unlck }}</span>
+                        <span *ngIf="car4.unlck != null && car4.unlck == 'Import from'">{{ car4.unlck }} The Crew
+                            2</span>
+                        <span *ngIf="car4.unlck != null && (car4.unlck == '1' || car4.unlck == '2')">Year {{ car4.unlck
+                            }} Pass</span>
+                        <span *ngIf="car4.unlck == null || car4.unlck == 'Elite Bundle'">-</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined"></td>
+                </tr>
+                <tr>
+                    <td *ngIf="car1 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)">AVAILABLE SINCE</span>
+                        <br>
+                        <span *ngIf="car1.availability != null">{{ car1.availability }}</span>
+                        <span *ngIf="car1.availability == null">Season 1</span>
+                    </td>
+                    <td *ngIf="car2 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car2.availability != null">{{ car2.availability }}</span>
+                        <span *ngIf="car2.availability == null">Season 1</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car2 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car3 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car3.availability != null">{{ car3.availability }}</span>
+                        <span *ngIf="car3.availability == null">Season 1</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car3 == undefined" style="border-bottom: 0px !important"></td>
+                    <td *ngIf="car4 != undefined" style="border-bottom: 0px !important">
+                        <span style="color: rgb(202, 202, 202)"></span>
+                        <br>
+                        <span *ngIf="car4.availability != null">{{ car4.availability }}</span>
+                        <span *ngIf="car4.availability == null">Season 1</span>
+                    </td>
+                    <td *ngIf="car1 != undefined && car4 == undefined" style="border-bottom: 0px !important"></td>
+                </tr>
+            </table>
+            <p></p>
+        </div>
+    </mat-card>
+</div>

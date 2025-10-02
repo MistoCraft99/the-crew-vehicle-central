@@ -1,0 +1,7 @@
+body.main-bg {
+    background-image: none;
+}
+
+body.tcmotorfest-bg {
+    background-image: url('../assets/images/wallpaper.jpg');
+}

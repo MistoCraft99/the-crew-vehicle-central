@@ -1,0 +1,434 @@
+<app-navbar [areuinvehicles]="true"></app-navbar>
+<ul id="title" class="border-bottom" style="max-width: 1250px; margin-top: 88px">
+    <span id="tcmtitle">
+        THE CREW MOTORFEST
+    </span>
+
+    <!-- Sort by Brand -->
+    <span *ngIf="filter == 'Brand'" style="text-transform: uppercase;">
+        <span matButton [matMenuTriggerFor]="menu" class="typeCars">{{ brandTitle }} <span class="material-icons"
+                style="font-size: 18px !important; position: absolute;">arrow_drop_down</span></span>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="onBrandChange(card)" *ngFor="let card of allbrands; let i = index"
+                style="text-transform: uppercase;">{{ card }}</button>
+        </mat-menu>
+    </span>
+
+    <!-- Sort by Class -->
+    <span *ngIf="filter == 'Class'">
+        <span matButton [matMenuTriggerFor]="menu" class="typeCars">{{ itemTitle }} <span class="material-icons"
+                style="font-size: 18px !important; position: absolute;">arrow_drop_down</span></span>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="onClassChange('STREET TIER 1')">STREET TIER 1</button>
+            <button mat-menu-item (click)="onClassChange('STREET TIER 2')">STREET TIER 2</button>
+            <button mat-menu-item (click)="onClassChange('DRIFT')">DRIFT</button>
+            <button mat-menu-item (click)="onClassChange('RACING')">RACING</button>
+            <button mat-menu-item (click)="onClassChange('DRAGSTER')">DRAGSTER</button>
+            <button mat-menu-item (click)="onClassChange('HYPERCAR')">HYPERCAR</button>
+            <button mat-menu-item (click)="onClassChange('ALPHA GP')">ALPHA GP</button>
+            <button mat-menu-item (click)="onClassChange('MOTOCROSS')">MOTOCROSS</button>
+            <button mat-menu-item (click)="onClassChange('RALLY RAID')">RALLY RAID</button>
+            <button mat-menu-item (click)="onClassChange('DEMOLITION')">DEMOLITION</button>
+            <button mat-menu-item (click)="onClassChange('RALLY')">RALLY</button>
+            <button mat-menu-item (click)="onClassChange('MONSTER')">MONSTER</button>
+            <button mat-menu-item (click)="onClassChange('POWERBOAT')">POWERBOAT</button>
+            <button mat-menu-item (click)="onClassChange('PLANE')">PLANE</button>
+            <button mat-menu-item (click)="onClassChange('HELICOPTER')">HELICOPTER</button>
+            <button mat-menu-item (click)="onClassChange('JET')">JET</button>
+        </mat-menu>
+    </span>
+
+    <!-- Sort by Country -->
+    <span *ngIf="filter == 'Country'" style="text-transform: uppercase;">
+        <span matButton [matMenuTriggerFor]="menu" class="typeCars">{{ countryTitle }} <span class="material-icons"
+                style="font-size: 18px !important; position: absolute;">arrow_drop_down</span></span>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="onCountryChange(card)" *ngFor="let card of allcountries; let i = index"
+                style="text-transform: uppercase;">{{ card }}</button>
+        </mat-menu>
+    </span>
+
+    <!-- Sort by Year -->
+    <span *ngIf="filter == 'Year'">
+        <span matButton [matMenuTriggerFor]="menu" class="typeCars">{{ yearTitle }} <span class="material-icons"
+                style="font-size: 18px !important; position: absolute;">arrow_drop_down</span></span>
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="onYearChange('1930s')">1930s</button>
+            <button mat-menu-item (click)="onYearChange('1940s')">1940s</button>
+            <button mat-menu-item (click)="onYearChange('1950s')">1950s</button>
+            <button mat-menu-item (click)="onYearChange('1960s')">1960s</button>
+            <button mat-menu-item (click)="onYearChange('1970s')">1970s</button>
+            <button mat-menu-item (click)="onYearChange('1980s')">1980s</button>
+            <button mat-menu-item (click)="onYearChange('1990s')">1990s</button>
+            <button mat-menu-item (click)="onYearChange('2000s')">2000s</button>
+            <button mat-menu-item (click)="onYearChange('2010s')">2010s</button>
+            <button mat-menu-item (click)="onYearChange('2020s')">2020s</button>
+        </mat-menu>
+    </span>
+
+</ul>
+
+<div class="container">
+    <mat-card class="example-card" *ngFor="let card of pagedCards; let i = index">
+        <span class="dlc" *ngIf="card.specialEdition != null">{{ card.specialEdition }}</span>
+        <mat-card-header>
+            <mat-card-title-group>
+                <mat-card-title>{{ card.logo }}</mat-card-title>
+                <mat-card-subtitle
+                    *ngIf="card.id != 27 && card.id != 28 && card.id != 94 && card.id != 95 && card.id != 96 && card.id != 171 && card.id != 207 && card.id != 336 && card.id != 349 && card.id != 350 && card.id != 353 && card.id != 397 && card.id != 401 && card.id != 441 && card.id != 543 && card.id != 689 && card.id != 690 && card.id != 781 && card.id != 352"
+                    style="color: rgb(199, 199, 199) !important">{{
+                    card.name
+                    }}</mat-card-subtitle>
+                <mat-card-subtitle
+                    *ngIf="card.id == 27 || card.id == 28 || card.id == 94 || card.id == 95 || card.id == 96 || card.id == 171 || card.id == 207 || card.id == 336 || card.id == 349 || card.id == 350 || card.id == 397 || card.id == 401 || card.id == 441 || card.id == 543 || card.id == 689 || card.id == 781 || card.id == 352"
+                    style="color: rgb(199, 199, 199) !important; font-size: 13px;">{{
+                    card.name
+                    }}</mat-card-subtitle>
+                <mat-card-subtitle *ngIf="card.id == 353 || card.id == 690"
+                    style="color: rgb(199, 199, 199) !important; font-size: 12px;">{{
+                    card.name
+                    }}</mat-card-subtitle>
+                <mat-card-subtitle class="classe2" style="color: rgb(255, 255, 255) !important;">
+
+                    <img src="../../assets/images/tcmotorfest/austria.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Austria'"
+                        title="Austria">
+                    <img src="../../assets/images/tcmotorfest/croatia.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Croatia'"
+                        title="Croatia">
+                    <img src="../../assets/images/tcmotorfest/denmark.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Denmark'"
+                        title="Denmark">
+                    <img src="../../assets/images/tcmotorfest/france.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'France'"
+                        title="France">
+                    <img src="../../assets/images/tcmotorfest/germany.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Germany'"
+                        title="Germany">
+                    <img src="../../assets/images/tcmotorfest/italy.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Italy'"
+                        title="Italy">
+                    <img src="../../assets/images/tcmotorfest/japan.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Japan'"
+                        title="Japan">
+                    <img src="../../assets/images/tcmotorfest/netherlands.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'Netherlands'" title="Netherlands">
+                    <img src="../../assets/images/tcmotorfest/russia.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Russia'"
+                        title="Russia">
+                    <img src="../../assets/images/tcmotorfest/southafrica.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'South Africa'" title="South Africa">
+                    <img src="../../assets/images/tcmotorfest/sweden.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;" *ngIf="card.country == 'Sweden'"
+                        title="Sweden">
+                    <img src="../../assets/images/tcmotorfest/switzerland.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'Switzerland'" title="Switzerland">
+                    <img src="../../assets/images/tcmotorfest/uae.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'United Arab Emirates'" title="United Arab Emirates">
+                    <img src="../../assets/images/tcmotorfest/uk.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'United Kingdom'" title="United Kingdom">
+                    <img src="../../assets/images/tcmotorfest/usa.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 2px;"
+                        *ngIf="card.country == 'United States'" title="United States">
+                    {{ card.year }}</mat-card-subtitle>
+
+                <img class="imageCard" mat-raised-button src="{{ card.imageUrl }}" (click)="toggleCard(i)"
+                    cdkOverlayOrigin #trigger="cdkOverlayOrigin">
+                <span class="hover-icon" *ngIf="card.video != null" (click)="openDialog(card.video)">▶</span>
+                <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="trigger"
+                    [cdkConnectedOverlayOpen]="openCardIndex === i" [cdkConnectedOverlayHasBackdrop]="false"
+                    [cdkConnectedOverlayPositions]="[
+    {
+      originX: 'end',
+      originY: 'bottom',
+      overlayX: 'end',
+      overlayY: 'top'
+    }
+  ]">
+                    <div class="statistics">
+                        <ul class="example-list">
+                            <div class="above">
+                                <span *ngIf="isST1 == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 600</span>
+                                <span *ngIf="isST2 == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 750</span>
+                                <span *ngIf="isDrift == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 700</span>
+                                <span *ngIf="isRacing == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 880</span>
+                                <span *ngIf="isDragster == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 810</span>
+                                <span *ngIf="isHypercar == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 920</span>
+                                <span *ngIf="isAlphaGP == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 990</span>
+                                <span *ngIf="isMotocross == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 540</span>
+                                <span *ngIf="isRallyRaid == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 590</span>
+                                <span *ngIf="isDemolition == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 550</span>
+                                <span *ngIf="isRally == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 660</span>
+                                <span *ngIf="isMonster == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level }}</span> / 600</span>
+                                <span *ngIf="isPowerboat == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 610</span>
+                                <span *ngIf="isPlane == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 670</span>
+                                <span *ngIf="isHelicopter == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 220</span>
+                                <span *ngIf="isJet == true">PERF LEVEL: <span style="font-weight: bold;">{{
+                                        card.level
+                                        }}</span> / 960</span>
+                            </div>
+                            <span
+                                style="border: 1px solid #55565E; width: 165px !important; display: flex; margin-top: 2px; margin-bottom: 5px;"></span>
+                            <span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>CLASS</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.theclass != null">
+                                            {{ card.theclass }}
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.theclass == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>TRASMISSION</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.trasmission != null">
+                                            {{ card.trasmission }}
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.trasmission == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>POWER</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.power != null">
+                                            {{ card.power }} BHP
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.power == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>WEIGHT</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.weight != null">
+                                            {{ card.weight }} KG
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.weight == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>SPEED</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.speed != null">
+                                            {{ card.speed }} KMH
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.speed == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>ACCELERATION</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.acceleration != null">
+                                            {{ card.acceleration }} SEC
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.acceleration == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span class="statifmobile"
+                                    style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>YEAR</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.year != null">
+                                            {{ card.year }}
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.year == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                                <span class="statifmobile"
+                                    style="display: flex; flex-direction: row; justify-content: space-between;">
+                                    <div style="font-size: 10px; opacity: 0.8;">
+                                        <span>COUNTRY</span>
+                                    </div>
+                                    <div>
+                                        <span class="carstats" *ngIf="card.country != null">
+                                            {{ card.country }}
+                                        </span>
+
+                                        <span class="carstatsnull" *ngIf="card.country == null">
+                                            --
+                                        </span>
+                                    </div>
+                                </span>
+                            </span>
+                        </ul>
+                    </div>
+                </ng-template>
+
+            </mat-card-title-group>
+        </mat-card-header>
+        <mat-card-content style="height: 50px">
+            <div class="border-bottom" style="padding-top: 15px"></div>
+
+            <div *ngIf="card.unlck == null && card.price != null && card.pricecc != null"
+                style="display: flex; justify-content: space-around;">
+                <div
+                    style="color: rgb(230, 230, 230); justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/credits.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Bucks">
+                    {{ card.price }}
+                </div>
+                <div
+                    style="color: #52B0B2; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/crewcredits.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Crew Credits">
+                    {{ card.pricecc }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck == '1' || card.unlck == '2') && card.price != null && card.pricecc != null"
+                style="display: flex; justify-content: space-around;">
+                <div
+                    style="color: rgb(230, 230, 230); justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/credits.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Bucks">
+                    {{ card.price }}
+                </div>
+                <div
+                    style="color: #52B0B2; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/crewcredits.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Crew Credits">
+                    {{ card.pricecc }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck == '1' || card.unlck == '2') && card.price == null && card.pricecc == null"
+                style="display: flex; justify-content: space-around;">
+                <div
+                    style="color: rgb(230, 230, 230); justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <span style="color: #FCF63D; font-weight: bold;">Year</span> <span
+                        style="font-style: italic; font-weight: bold;">&nbsp;{{ card.unlck }}&nbsp;</span> <span
+                        style="color: #FCF63D; font-weight: bold;">Pass&nbsp;</span><span
+                        style="font-weight: bold;">Exclusive</span>
+                </div>
+            </div>
+
+            <div *ngIf="card.unlck == null && card.price != null && card.pricecc == null"
+                style="display: flex; justify-content: space-around;">
+                <div
+                    style="color: #B9A2C0; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/prestige.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Prestige Tickets">
+                    {{ card.price }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck != null && (card.unlck == 'Elite Bundle')) && card.price == null"
+                style="display: flex; justify-content: space-around;">
+                <div
+                    style="color: #C7B084; font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/star.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Elite Bundle">
+                    {{ card.unlck }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck != null && card.unlck != 'Twitch Reward' && card.unlck != 'Import from' && card.unlck != 'Welcome Pack' && card.unlck != 'Fitted Jungle Pack' && card.unlck != 'Ubisoft Connect' && card.unlck != 'Elite Bundle' && card.unlck != '1' && card.unlck != '2') && card.price == null"
+                style="display: flex; justify-content: center;">
+                <div
+                    style="position: absolute; color: #B5DEE8; font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/mainstage.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Reward">
+                    {{ card.unlck }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck != null && (card.unlck == 'Twitch Reward')) && card.price == null"
+                style="display: flex; justify-content: center;">
+                <div
+                    style="position: absolute; color: #995BFF; font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/twitch.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Twitch">
+                    {{ card.unlck }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck != null && (card.unlck == 'Welcome Pack' || card.unlck == 'Fitted Jungle Pack' || card.unlck == 'Ubisoft Connect')) && card.price == null"
+                style="display: flex; justify-content: center;">
+                <div
+                    style="position: absolute; color: #C1C1C1; font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    <img src="../../assets/images/tcmotorfest/cart.png"
+                        style="width: 18px; margin-bottom: 2px; margin-right: 5px;">
+                    {{ card.unlck }}
+                </div>
+            </div>
+
+            <div *ngIf="(card.unlck != null && (card.unlck == 'Import from')) && card.price == null"
+                style="display: flex; justify-content: center;">
+                <div
+                    style="position: absolute; color: rgb(230, 230, 230); font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
+                    {{ card.unlck }}
+                    <img src="../../assets/images/tcmotorfest/tc2logo.png"
+                        style="height: 18px; margin-bottom: 2px; margin-right: 5px; margin-left: 5px"
+                        title="The Crew 2">
+                </div>
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+</div>
+
+<mat-paginator [length]="tcmotorfestcars.length" [pageSize]="30" [showFirstLastButtons]="true"
+    [pageSizeOptions]="[30, 60, 90]" (page)="onPageChange($event)">
+</mat-paginator>

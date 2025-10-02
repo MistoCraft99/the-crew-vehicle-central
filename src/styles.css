@@ -1,0 +1,92 @@
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background-attachment: fixed;
+}
+
+.mat-mdc-menu-content,
+.mat-mdc-menu-content .mat-mdc-menu-item .mat-mdc-menu-item-text {
+    font-size: 14px !important;
+}
+
+.mat-toolbar.mat-warn {
+    --mat-toolbar-container-background-color: linear-gradient(to top, rgba(0, 0, 0, 0), rgb(0, 0, 0));
+    ;
+}
+
+.mat-mdc-fab.mat-accent,
+.mat-mdc-mini-fab.mat-accent {
+    --mdc-fab-container-color: rgb(202, 202, 202, 0.2) !important;
+    border-radius: 15px !important;
+    height: 50px;
+    transition-duration: 0.4s !important;
+}
+
+.mat-mdc-menu-panel {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    max-height: 500px;
+    ;
+}
+
+.progress,
+.progress-stacked {
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.form-check-input:checked {
+    border-color: rgba(255, 255, 255);
+    background-color: rgb(202, 202, 202, 0.5) !important;
+}
+
+.form-check-input:checked[type=radio] {
+    --bs-form-check-bg-image: none !important;
+}
+
+input[type="radio"]:focus {
+    outline: none;
+}
+
+html {
+    overflow-y: scroll;
+}
+
+.pacifico-regular {
+    font-family: "Pacifico", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.mat-mdc-paginator-container {
+    justify-content: center !important;
+}
+
+.mat-mdc-select {
+    color: rgb(199, 199, 199) !important;
+}
+
+:root {
+    --mat-paginator-enabled-icon-color: rgb(199, 199, 199);
+    --mat-paginator-disabled-icon-color: rgb(199, 199, 199, 0.5);
+}
+
+.mat-mdc-select-arrow {
+    color: rgb(199, 199, 199) !important;
+}
+
+@media screen and (max-width: 991px) {
+    .mat-mdc-paginator-page-size {
+        padding-bottom: 10px !important;
+    }
+}

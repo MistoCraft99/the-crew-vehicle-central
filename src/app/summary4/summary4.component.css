@@ -1,0 +1,89 @@
+@font-face {
+    font-family: Historic;
+    src: url(../../assets/Historic.otf);
+}
+
+.example-card {
+    max-width: 1250px;
+    height: 100%;
+    margin-bottom: 8px;
+    margin: 15px;
+    background-color: rgba(46, 62, 89, 0.4);
+    color: white;
+    padding-bottom: 15px;
+    border-radius: 20px !important;
+}
+
+.container {
+    padding-top: 10px;
+    padding-bottom: 200px;
+    display: flex;
+    width: 100%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    min-height: 79.3vh;
+    align-content: flex-start;
+    justify-content: center;
+}
+
+table,
+td,
+th {
+    border: 1px solid #ddd;
+    text-align: left;
+    table-layout:fixed;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout:fixed;
+}
+
+th,
+td {
+    padding: 10px;
+    width: 5%;
+    word-break:break-word;
+}
+
+@media screen and (max-width: 991px) {
+    .exampleimages {
+        width: 40%;
+        margin-right: 50px;
+        margin-left: 50px;
+        height: 100%;
+        margin: 0 auto;
+        margin-bottom: 25px;
+    }
+    .textandimage {
+        display: flex;
+        flex-direction: column;
+    }
+    .h3withimage {
+        padding-left: 50px;
+        padding-right: 50px
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .exampleimages {
+        width: 25%;
+        padding-right: 50px;
+        height: 100%;
+    }
+    .textandimage {
+        display: flex;
+        flex-direction: row;
+    }
+    .h3withimage {
+        padding-left: 50px;
+        padding-right: 15px
+    }
+}
+
+@media screen and (max-width: 500px) {
+    table {
+        font-size: 1em;
+    }
+}
