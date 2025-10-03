@@ -390,7 +390,7 @@
                     style="position: absolute; color: #B5DEE8; font-weight: bold; text-align: center; justify-content: center; align-items: center; height: 50px; display: flex; padding-right: 16px; padding-left: 16px;">
                     <img src="../../assets/images/tcmotorfest/mainstage.png"
                         style="width: 18px; margin-bottom: 2px; margin-right: 5px;" title="Reward">
-                    {{ card.unlck }}
+                    {{ card.unlck }} <span *ngIf="card.id == 96 || card.id == 785" style="color: rgb(230, 230, 230) !important">&nbsp;*</span>
                 </div>
             </div>
 
